@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-white text-brand-black font-body;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-brand-black text-brand-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-grey;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-midgrey;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-brand-black text-brand-white font-display font-medium text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-darkgrey active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center px-8 py-3.5 border border-brand-black text-brand-black font-display font-medium text-xs tracking-widest uppercase transition-all duration-300 hover:bg-brand-black hover:text-brand-white active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 text-brand-black font-display font-medium text-xs tracking-widest uppercase transition-all duration-200 hover:opacity-60;
+  }
+
+  .section-label {
+    @apply font-display text-xs tracking-ultrawide uppercase text-brand-midgrey;
+  }
+
+  .heading-xl {
+    @apply font-display font-700 text-5xl md:text-7xl lg:text-8xl leading-none tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-display font-600 text-3xl md:text-5xl leading-tight tracking-tight;
+  }
+
+  .heading-md {
+    @apply font-display font-500 text-xl md:text-2xl leading-tight;
+  }
+
+  .product-price {
+    @apply font-display font-500 text-sm tracking-wide;
+  }
+
+  .divider {
+    @apply border-t border-brand-grey;
+  }
+}
+
+@layer utilities {
+  .font-700 { font-weight: 700; }
+  .font-600 { font-weight: 600; }
+  .font-500 { font-weight: 500; }
+  .font-300 { font-weight: 300; }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .clip-inset {
+    clip-path: inset(0);
+  }
+
+  .hover-lift {
+    @apply transition-transform duration-500 ease-premium hover:-translate-y-1;
+  }
+}
